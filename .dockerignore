@@ -1,0 +1,6 @@
+.env
+.venv
+data
+.git
+.pytest_cache
+**/__pycache__

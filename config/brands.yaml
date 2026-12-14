@@ -1,0 +1,132 @@
+# Luxury Finder – brands, products and search rules.
+# Edit this file without touching code. Changes are picked up on the next
+# monitoring cycle (no restart needed).
+#
+# A listing is accepted when:
+#   1. its title (or the marketplace's own brand field) contains one of the brand's names,
+#   2. it is one of the enabled products (by marketplace category or title words),
+#   3. it contains no excluded phrase (global, brand or product).
+
+brands:
+  louis_vuitton:
+    display_name: Louis Vuitton
+    enabled: true
+    search_keywords: [Louis Vuitton]
+    japanese_keywords: [ルイヴィトン]
+    # used only to recognise the brand in titles
+    alternative_spellings: [LOUISVUITTON, ルイ ヴィトン, ヴィトン, ルイビトン]
+    excluded_keywords: [ヴィトン風, ヴィトンタイプ]
+
+  chanel:
+    display_name: Chanel
+    enabled: true
+    search_keywords: [Chanel]
+    japanese_keywords: [シャネル]
+    alternative_spellings: [CHANEL]
+    excluded_keywords: [シャネル風, シャネルタイプ, ココシャネル風]
+
+  gucci:
+    display_name: Gucci
+    enabled: true
+    search_keywords: [Gucci]
+    japanese_keywords: [グッチ]
+    alternative_spellings: [GUCCI]
+    excluded_keywords: [グッチ風, グッチタイプ]
+
+  hermes:
+    display_name: Hermès
+    enabled: true
+    search_keywords: [Hermes]
+    japanese_keywords: [エルメス]
+    alternative_spellings: [HERMES, Hermès, HERMÈS]
+    excluded_keywords: [エルメス風, エルメスタイプ, バーキン風, バーキンタイプ, ケリー風, ケリータイプ]
+
+products:
+  bags:
+    display_name: Bags
+    emoji: "👜"
+    enabled: true
+    # Mercari: レディース/メンズ > バッグ and every sub-category, without ポーチ (216) and エコバッグ (210, 362)
+    category_ids: ["214", "1492", "1494", "219", "1493", "209", "208", "211", "212", "221", "224",
+                   "217", "215", "218", "220", "288", "225",
+                   "355", "352", "1735", "1737", "361", "1736", "353", "357", "359", "360", "354",
+                   "358", "1738", "363"]
+    # Yahoo shows the category path; any of these words in it means "bag"
+    category_names: [バッグ, かばん, カバン, 鞄]
+    title_keywords: [バッグ, bag, bags, handbag, ショルダー, トート, tote, ボストン, リュック, バックパック, backpack,
+                     クラッチ, clutch, ポシェット, pochette, サッチェル, ホーボー, ブリーフケース, キャリーケース,
+                     バーキン, ケリー, ピコタン, ガーデンパーティ, エヴリン, ボリード, ネヴァーフル, スピーディ,
+                     アルマ, マトラッセ, ボーイシャネル, ジャッキー, オフィディア, マーモント, ディオニュソス,
+                     チェーンウォレット, ウォレットオンチェーン, ウェアラブルウォレット]
+    excluded_keywords: [財布, ウォレット, wallet, 長財布, 二つ折り, 三つ折り, キーケース, コインケース,
+                        カードケース, 名刺入れ, パスケース, 小銭入れ, キーホルダー, キーリング, バッグチャーム,
+                        チャーム, ショルダーストラップのみ, ストラップのみ, ハンドルのみ, 保存袋のみ, 中敷き,
+                        底板, ショッパーのみ, ショップ袋, ショップバッグ, 紙袋, ノベルティ, 付録, スマホケース, iphoneケース]
+
+    # kept even though they contain an excluded word (wallet-on-chain models are worn as bags)
+    keep_keywords: [チェーンウォレット, ウォレットオンチェーン, ウェアラブルウォレット, woc]
+
+  sunglasses:
+    display_name: Sunglasses
+    emoji: "🕶"
+    enabled: true
+    # Mercari: サングラス / メガネ for women (255, 2127) and men (401, 2128)
+    category_ids: ["255", "2127", "401", "2128"]
+    category_names: [サングラス, メガネ, 眼鏡]
+    title_keywords: [サングラス, sunglass, sunglasses, glasses, メガネ, 眼鏡, めがね, アイウェア, eyewear, 伊達メガネ]
+    excluded_keywords: [メガネケース, 眼鏡ケース, サングラスケース, ケースのみ, メガネ拭き, クロスのみ,
+                        メガネチェーン, グラスコード, グラスチェーン, 箱のみ]
+
+# Price range (JPY, current price / current bid). Outside it a listing is skipped.
+# Leave min or max empty for no bound.
+price_range_jpy:
+  min: 1
+  max: 70000
+
+# Phrases that drop a listing of any brand/product.
+global_excluded_keywords:
+  # empty boxes, bags and accessories sold alone
+  - 箱のみ
+  - 空箱
+  - 外箱のみ
+  - 付属品のみ
+  - 保存袋のみ
+  - 冊子のみ
+  - ギャランティカードのみ
+  - BOXのみ
+  - ボックスのみ
+  - 箱だけ
+  - 保存袋だけ
+  - ストラップのみ
+  - ネームタグ
+  - 名札
+  - レインカバー
+  - 香水
+  - トワレ
+  # services, not items
+  - 修理承ります
+  - クリーニング承ります
+  - 買取
+  # damaged / for parts (remove these two lines to receive them)
+  - ジャンク
+  - 部品取り
+  # copies
+  - レプリカ
+  - スーパーコピー
+  - 偽物
+  - オマージュ
+  - インスパイア
+  - ノーブランド
+
+marketplaces:
+  mercari:
+    # Mercari already normalises brand names, so Japanese keywords are enough.
+    search_with: [japanese_keywords]
+    # bags (レディース 20, メンズ 34) + sunglasses/glasses (255, 2127, 401, 2128) in one search per brand
+    category_ids: ["20", "34", "255", "2127", "401", "2128"]
+  yahoo:
+    search_with: [japanese_keywords]
+    # one search per brand and product word, e.g. "ルイヴィトン バッグ"
+    query_words:
+      bags: [バッグ]
+      sunglasses: [サングラス, メガネ]
